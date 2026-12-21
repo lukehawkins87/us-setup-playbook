@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A step-by-step playbook for international and Australian coaching business owners setting up a US (Florida) LLC, EIN, Mercury US business bank account, US Stripe account and US client finance options.">
+<meta name="robots" content="noindex">
+<title>US LLC, Banking &amp; Finance Setup Playbook</title>
+<style>
+:root{
+  --bg:#f6f7f9;--card:#fff;--ink:#182536;--muted:#4a5a6c;--line:#dce2ea;
+  --blue:#245f99;--blue-dark:#173958;--blue-soft:#edf4fc;--blue-tint:#f3f8fe;
+  --amber:#d69a2d;--amber-bg:#fffaf0;--amber-ink:#6b4a0c;
+  --red:#b42318;--red-bg:#fef3f2;--green:#1f7a4d;--green-bg:#ecf8f1;--green-line:#9ed3b5;
+  --radius:14px;--shadow:0 1px 2px rgba(24,37,54,.05),0 8px 24px -16px rgba(24,37,54,.18);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.02rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:var(--blue-dark)}
+h1,h2,h3,h4{line-height:1.22;letter-spacing:-.01em}
+h1,h2{font-family:var(--serif);font-weight:600}
+h3{font-size:1.1rem;margin:1.6rem 0 .5rem}
+h4{font-size:1rem;margin:1.1rem 0 .35rem}
+p{margin:.6rem 0}
+ul,ol{padding-left:1.35rem;margin:.5rem 0}
+li{margin:.35rem 0}
+button{font:inherit}
+:focus-visible{outline:3px solid #7fb0e0;outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:.5rem 1rem;z-index:100}
+.skip:focus{left:0}
+
+/* Hero */
+.hero{background:linear-gradient(160deg,#0f2a45 0%,#173958 55%,#245f99 100%);color:#fff;padding:3.4rem 0 3rem;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.10),transparent 70%)}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#bcd6f0;font-weight:600;margin-bottom:.9rem}
+.hero h1{font-size:clamp(2.1rem,5vw,3.3rem);margin:0 0 .9rem;max-width:18ch;line-height:1.08}
+.hero .sub{font-size:clamp(1.02rem,1.6vw,1.18rem);color:#dce8f5;max-width:66ch;margin:0 0 1.6rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:10px;padding:.75rem 1.15rem;font-weight:600;cursor:pointer;border:1px solid transparent;transition:transform .08s ease,background .15s ease,color .15s ease;text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:#fff;color:var(--blue-dark)}
+.btn-primary:hover{background:#e8f1fb;color:var(--blue-dark)}
+.btn-primary.copied{background:#bdf0d0;color:#0e4d2c}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);color:#fff}
+.btn-outline{background:var(--blue-soft);color:var(--blue-dark);border-color:#a0b7cc;padding:.5rem .9rem;border-radius:8px}
+.btn-outline:hover{background:#dfeaf7}
+.hero-meta{margin-top:1.4rem;font-size:.9rem;color:#b9cfe6;position:relative;z-index:1}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.4rem;position:relative;z-index:1}
+.chips span{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.2rem .75rem;font-size:.85rem;color:#e6eef8}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:2.2rem;padding-top:2.2rem;padding-bottom:3rem}
+.layout>*{min-width:0}
+.toc{position:sticky;top:1.2rem;align-self:start;font-size:.94rem;min-width:0;max-width:100%}
+.toc h2{font-family:var(--sans);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .6rem}
+.toc ol{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.toc li{margin:0}
+.toc a{display:block;padding:.38rem .85rem;color:var(--muted);text-decoration:none;border-left:2px solid transparent;margin-left:-2px}
+.toc a:hover{color:var(--blue-dark)}
+.toc a.active{color:var(--blue-dark);font-weight:600;border-left-color:var(--blue);background:linear-gradient(90deg,var(--blue-soft),transparent)}
+.toc-actions{margin-top:1rem;display:flex;flex-direction:column;gap:.5rem}
+.content{min-width:0}
+
+section.block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem 2rem;margin:0 0 1.6rem;box-shadow:var(--shadow);scroll-margin-top:76px}
+section.block>h2{margin:0 0 .3rem;font-size:clamp(1.45rem,2.4vw,1.85rem)}
+.lead{color:var(--muted);margin-top:0}
+
+/* Phase header */
+.phase-head{display:flex;gap:1rem;align-items:flex-start}
+.phase-num{flex:none;width:3rem;height:3rem;border-radius:12px;background:var(--blue-dark);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.05rem;font-family:var(--sans)}
+.phase-head h2{margin:0}
+.phase-time{display:inline-block;margin-top:.3rem;font-size:.86rem;color:var(--blue-dark);background:var(--blue-soft);border-radius:999px;padding:.12rem .7rem}
+
+/* Callouts */
+.callout{border-left:4px solid var(--blue);background:var(--blue-tint);padding:.8rem 1.05rem;border-radius:8px;margin:1rem 0}
+.callout.warn{border-left-color:var(--amber);background:var(--amber-bg)}
+.callout.warn strong.label{color:var(--amber-ink)}
+.callout.danger{border-left-color:var(--red);background:var(--red-bg)}
+.callout.ok{border-left-color:var(--green);background:var(--green-bg)}
+.callout p:first-child,.callout ul:first-child{margin-top:0}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.label{font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 .2rem}
+.links a{display:inline-flex;align-items:center;gap:.35rem;background:var(--blue-soft);border:1px solid #c8d9ea;border-radius:8px;padding:.35rem .7rem;font-size:.92rem;text-decoration:none;word-break:break-word}
+.links a::after{content:"↗";font-size:.85em;opacity:.7}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{position:relative;padding-left:2.6rem;margin:.7rem 0}
+.steps>li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:.1rem;width:1.85rem;height:1.85rem;border-radius:50%;background:var(--blue-soft);color:var(--blue-dark);font-weight:700;font-size:.88rem;display:grid;place-items:center}
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;padding:0;list-style:none;counter-reset:o;margin:1rem 0}
+.order li{background:var(--blue-tint);border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;font-size:.94rem}
+.order li::before{counter-increment:o;content:counter(o);display:block;font-weight:700;color:var(--blue);font-size:1.2rem}
+
+/* Status */
+.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;margin-top:1rem}
+.status{border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem;background:#fff}
+.status strong{display:block;margin-bottom:.2rem}
+.pill{display:inline-block;border-radius:999px;font-size:.78rem;font-weight:700;padding:.1rem .6rem;margin-bottom:.45rem;letter-spacing:.02em}
+.pill.done{background:var(--green-bg);color:var(--green);border:1px solid var(--green-line)}
+.pill.planned{background:var(--blue-soft);color:var(--blue-dark);border:1px solid #c8d9ea}
+.pill.research{background:var(--amber-bg);color:var(--amber-ink);border:1px solid #ecd39a}
+.asof{font-size:.85rem;color:var(--muted)}
+
+/* Tables */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{border:1px solid var(--line);padding:.65rem .75rem;text-align:left;vertical-align:top}
+th{background:var(--blue-soft);color:var(--blue-dark)}
+tbody tr:nth-child(even) td{background:#fafbfd}
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.8rem 0}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid #a0b7cc;border-radius:9px;overflow:hidden}
+.seg button{background:#fff;border:0;border-right:1px solid #c8d9ea;padding:.45rem .8rem;cursor:pointer;color:var(--blue-dark);font-size:.92rem}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--blue-dark);color:#fff}
+.toolbar label{font-size:.92rem;color:var(--muted)}
+select{font:inherit;font-size:.92rem;padding:.42rem .6rem;border:1px solid #a0b7cc;border-radius:8px;background:#fff;color:var(--ink)}
+.fin-cards{display:none;grid-template-columns:1fr;gap:.9rem}
+.fin-card{border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;background:#fff}
+.fin-card h3{margin:.1rem 0 .4rem}
+.fin-card dl{margin:0;display:grid;grid-template-columns:1fr;gap:.15rem}
+.fin-card dt{font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:.55rem}
+.fin-card dd{margin:0}
+.provider{font-weight:700;white-space:nowrap}
+.tag{display:inline-block;background:var(--blue-soft);border-radius:999px;padding:.05rem .55rem;font-size:.8rem;margin:.1rem .15rem .1rem 0;color:var(--blue-dark)}
+.tag.mid{background:var(--amber-bg);color:var(--amber-ink)}
+.tag.good{background:var(--green-bg);color:var(--green)}
+
+/* Checklist */
+.progress-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:.8rem 0 1rem}
+.bar{flex:1;min-width:180px;height:12px;background:#e6ebf1;border-radius:999px;overflow:hidden}
+.bar>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#2e8b5c,#1f7a4d);transition:width .25s ease}
+.count{font-weight:700;color:var(--blue-dark);min-width:9.5rem}
+.checklist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.5rem}
+.checklist li{margin:0}
+.checklist label{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem .85rem;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#fff;height:100%}
+.checklist label:hover{border-color:#a0b7cc}
+.checklist input{width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--green);flex:none}
+.checklist input:checked+span{text-decoration:line-through;color:var(--muted)}
+.checklist label:has(input:checked){background:var(--green-bg);border-color:var(--green-line)}
+
+/* Prompt */
+.prompt-box{position:relative}
+pre.prompt{white-space:pre-wrap;word-wrap:break-word;background:#f8f9fb;border:1px dashed #a0b7cc;border-radius:10px;padding:1rem 1.1rem;font:0.9rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:520px;overflow:auto;margin:.6rem 0}
+.small{color:var(--muted);font-size:.92rem}
+footer.site{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+.toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--blue-dark);color:#fff;padding:.6rem 1.1rem;border-radius:999px;opacity:0;pointer-events:none;transition:all .2s ease;z-index:50;font-size:.95rem}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:1rem;padding-top:1rem}
+  .toc{position:sticky;top:0;z-index:20;background:rgba(246,247,249,.96);backdrop-filter:blur(6px);margin:0 -1.25rem;padding:.55rem 1.25rem;border-bottom:1px solid var(--line)}
+  .toc h2,.toc-actions{display:none}
+  .toc ol{display:flex;gap:.35rem;overflow-x:auto;border-left:0;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .toc ol::-webkit-scrollbar{display:none}
+  .toc a{white-space:nowrap;border:1px solid var(--line);border-radius:999px;background:#fff;padding:.3rem .75rem;margin:0;font-size:.88rem}
+  .toc a.active{background:var(--blue-dark);color:#fff;border-color:var(--blue-dark)}
+  section.block{padding:1.3rem 1.15rem}
+  html{scroll-padding-top:64px}
+  section.block{scroll-margin-top:64px}
+}
+@media (max-width:760px){
+  .fin-table{display:none}
+  .fin-cards{display:grid}
+}
+@media print{
+  @page{margin:16mm}
+  body{background:#fff;font-size:10.5pt;color:#000}
+  .hero{background:#fff!important;color:#000;padding:0 0 1rem;border-bottom:2px solid #000}
+  .hero .sub,.hero-meta,.eyebrow,.chips span{color:#222}
+  .chips span{border-color:#999}
+  .hero-actions,.toc,.toolbar,.toast,.btn,.reset-wrap,.skip{display:none!important}
+  .layout{display:block;padding:1rem 0}
+  section.block{box-shadow:none;border:1px solid #bbb;break-inside:auto;page-break-inside:auto;padding:1rem 1.1rem}
+  h2,h3{break-after:avoid}
+  .callout,.status,.fin-card,.checklist li{break-inside:avoid}
+  .fin-table{display:block!important}
+  .fin-cards{display:none!important}
+  .table-scroll{overflow:visible}
+  pre.prompt{max-height:none;overflow:visible;border:1px solid #999;font-size:9pt}
+  details{display:block}
+  a{color:#000;text-decoration:none}
+  .links a::after{content:""}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:8.5pt;color:#333;word-break:break-all}
+  .links a[href^="http"]::after{content:""}
+  footer.site{border-top:1px solid #999}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Business setup playbook · Updated 21 Dec 2026</span>
+    <h1>US LLC, Banking &amp; Finance Setup Playbook</h1>
+    <p class="sub">A step-by-step guide for international and Australian coaching business owners who want to set up a US (Florida) LLC, get an EIN, open a Mercury US business bank account, set up US Stripe, and offer US client finance and buy-now-pay-later (BNPL) options such as Affirm, Klarna, Clarity Pay and Splitit.</p>
+    <div class="chips" aria-hidden="true"><span>Florida LLC</span><span>IRS EIN</span><span>Annual report</span><span>Mercury</span><span>US Stripe</span><span>Affirm · Klarna</span><span>Clarity Pay · Splitit</span></div>
+    <div class="hero-actions">
+      <button type="button" class="btn btn-primary" id="copyHero" data-copy>Copy Prompt for Your Grok Bot</button>
+      <button type="button" class="btn btn-ghost" onclick="window.print()">Print / Save PDF</button>
+      <a class="btn btn-ghost" href="#phase-0">Start with Phase 0</a>
+    </div>
+    <p class="hero-meta">The prompt is self-contained and covers every phase. Paste it into your Grok Bot and it will walk you through the setup one phase at a time, using only your own details.</p>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Table of contents">
+    <h2>On this page</h2>
+    <ol>
+      <li><a href="#status">Reference status</a></li>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#phase-0">Phase 0 · Decisions</a></li>
+      <li><a href="#phase-1">Phase 1 · Florida LLC</a></li>
+      <li><a href="#phase-2">Phase 2 · IRS EIN</a></li>
+      <li><a href="#phase-3">Phase 3 · Annual report &amp; tax</a></li>
+      <li><a href="#phase-4">Phase 4 · Mercury</a></li>
+      <li><a href="#phase-5">Phase 5 · US Stripe</a></li>
+      <li><a href="#phase-6">Phase 6 · US finance options</a></li>
+      <li><a href="#finance-comparison">Finance comparison</a></li>
+      <li><a href="#document-checklist">Document checklist</a></li>
+      <li><a href="#grok-bot-prompt">Grok Bot prompt</a></li>
+    </ol>
+    <div class="toc-actions">
+      <button type="button" class="btn btn-outline" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </nav>
+
+  <main class="content" id="main">
+
+    <section class="block" id="status">
+      <h2>Reference status</h2>
+      <p class="asof">Snapshot of the reference setup this playbook is based on, as of 21 December 2026.</p>
+      <div class="status-grid">
+        <div class="status"><span class="pill done">Completed</span><strong>Florida LLC</strong>Reinstated and Active on Sunbiz.</div>
+        <div class="status"><span class="pill done">Completed</span><strong>EIN</strong>Issued by the IRS for the LLC.</div>
+        <div class="status"><span class="pill done">Completed</span><strong>Mercury</strong>US business bank account approved on 18 December 2026. Next step: funding it.</div>
+        <div class="status"><span class="pill planned">Planned next</span><strong>US Stripe</strong>Planned as the next step. Not yet opened or approved.</div>
+        <div class="status"><span class="pill research">Researched only</span><strong>Finance options</strong>Affirm, Klarna, Clarity Pay and Splitit have been researched. None is approved yet.</div>
+      </div>
+      <div class="callout" style="margin-top:1.1rem"><p><strong>Not tax or legal advice.</strong> This is a process guide. Fees, forms and rules change, so check the current details on the official sites linked in each phase, and confirm the tax side with a US CPA and your accountant at home.</p></div>
+    </section>
+
+    <section class="block" id="overview">
+      <h2>Overview: the order to do it in</h2>
+      <ol class="order">
+        <li>Florida LLC on Sunbiz, Florida's business register, with a Florida registered agent.</li>
+        <li>US federal EIN (Employer Identification Number) from the IRS for the LLC.</li>
+        <li>Keep the LLC <em>Active</em> on Sunbiz by filing the annual report every year.</li>
+        <li>US business bank account with Mercury, in the LLC's name.</li>
+        <li>US Stripe account under the LLC, paid out to the Mercury account.</li>
+        <li>US finance options: Affirm and Klarna (through Stripe or directly), Clarity Pay and Splitit (through Whop).</li>
+      </ol>
+      <h3>Why the order matters for Stripe</h3>
+      <p>Stripe's US account rules say a registered business must be registered in the US, even if the owner operates from another country. Stripe verifies the legal entity name and type (for example LLC), the EIN and the business address, and payouts from a US Stripe account go to a US bank account. In practice you need the US LLC, its EIN and a US bank account before a US Stripe account works, and you need the US Stripe account (or Whop) to offer US finance options to US customers.</p>
+      <p>The reason for doing all of this is to offer US customers Klarna and Affirm. An Australian Stripe account can only offer Klarna to Australian customers.</p>
+    </section>
+
+    <section class="block" id="phase-0">
+      <div class="phase-head"><div class="phase-num">0</div><div><h2>Phase 0: Decisions &amp; Prerequisites</h2><span class="phase-time">Before you start · gather documents first</span></div></div>
+      <h3>Decisions to make first</h3>
+      <ul>
+        <li><strong>Entity and state:</strong> this playbook follows a Florida LLC with a Florida registered agent.</li>
+        <li><strong>Who owns it:</strong> if the LLC is a foreign-owned single-member LLC, extra US filing duties apply (see Phase 3).</li>
+        <li><strong>Which finance options you want:</strong> Affirm and Klarna for US customers through Stripe (or Affirm directly), and Clarity Pay and Splitit through Whop. This decides whether you also need a Whop processing history.</li>
+        <li><strong>Tax advice:</strong> line up a US CPA and your accountant at home before putting revenue through the LLC.</li>
+      </ul>
+      <h3>Have these ready</h3>
+      <ul>
+        <li>A passport (photo ID for the bank, Stripe and finance providers).</li>
+        <li>A business email address you check often.</li>
+        <li>A live website showing what you sell, your prices, and your refund and delivery terms. Affirm requires a fully live website before it will consider a partnership.</li>
+        <li>A short business description, for example: "[Company name] provides online coaching programs, training and courses."</li>
+        <li>Proof of your home address: a recent utility bill, bank statement or lease (within the last 90 days) showing your name and residential address.</li>
+        <li>An online fax number (for example iFax or eFax, about US$10–20 for a month). It's useful for the EIN letter.</li>
+        <li>A US CPA, and your accountant at home, for the tax side.</li>
+      </ul>
+      <div class="callout"><p><span class="label">Tax note:</span> Florida has no state personal income tax, so there's no separate "Florida tax number" for an individual or a single-member LLC. The US tax number for the LLC is the federal EIN. If you sell taxable goods or services in Florida you may also need a Florida sales tax registration, so check with a CPA.</p></div>
+    </section>
+
+    <section class="block" id="phase-1">
+      <div class="phase-head"><div class="phase-num">1</div><div><h2>Phase 1: Florida LLC Formation / Reinstatement &amp; Registered Agent</h2><span class="phase-time">Formation fee US$125 · filed online on Sunbiz</span></div></div>
+      <div class="links">
+        <a href="https://dos.fl.gov/sunbiz" target="_blank" rel="noopener">Sunbiz (Florida Division of Corporations)</a>
+        <a href="https://dos.fl.gov/sunbiz/forms/fees/llc-fees" target="_blank" rel="noopener">LLC fees</a>
+        <a href="https://www.northwestregisteredagent.com" target="_blank" rel="noopener">Northwest Registered Agent</a>
+      </div>
+      <h3>Forming a new LLC</h3>
+      <ol class="steps">
+        <li>Choose the LLC name. It must be available on Sunbiz and end in "LLC" or "Limited Liability Company".</li>
+        <li>Appoint a Florida registered agent with a Florida street address. The reference setup uses Northwest Registered Agent LLC. The agent's Florida address can also be the LLC's mailing address, and the agent receives official mail for you.</li>
+        <li>File the Articles of Organization online on Sunbiz. The fee is <strong>US$125</strong> (US$100 filing fee plus US$25 registered agent fee).</li>
+        <li>Download and save the filed Articles of Organization. Banks and Stripe ask for them.</li>
+        <li>Keep a record of the Florida document number Sunbiz gives the LLC.</li>
+      </ol>
+
+      <h3>Keep the LLC active</h3>
+      <ul>
+        <li>Florida requires an annual report between <strong>1 January and 1 May</strong> every year. The fee is <strong>US$138.75</strong>. If it's filed after 1 May it costs <strong>US$538.75</strong>.</li>
+        <li>If the annual report isn't filed, Florida dissolves the LLC.</li>
+      </ul>
+      <div class="callout warn"><p><span class="label">Where the reference setup got caught:</span> the LLC was formed in November 2021, never filed an annual report, and was administratively dissolved in September 2022. Banks, Stripe, Mercury and finance providers all want to see the LLC as Active. Set a yearly reminder from day one.</p></div>
+
+      <h3>Reinstating a dissolved LLC</h3>
+      <ol class="steps">
+        <li>File a reinstatement on Sunbiz: <strong>US$100</strong> reinstatement fee plus the annual report fee for each missed year. The reference reinstatement cost <strong>US$798.75</strong> in total.</li>
+        <li>Pay the fee. The reinstatement only goes through once the fee is paid. Pay by card and it posts overnight.</li>
+        <li>After reinstatement, Sunbiz emails a <strong>Certificate of Status</strong>, which is official proof that the LLC is active and in good standing. Keep it. Banks, Stripe and finance providers may ask for it.</li>
+        <li>Check the LLC's status any time on Sunbiz.</li>
+      </ol>
+      <div class="links"><a href="https://search.sunbiz.org/Inquiry/CorporationSearch/ByDocumentNumber" target="_blank" rel="noopener">Check LLC status on Sunbiz</a></div>
+      <div class="callout warn"><p><span class="label">Watch out:</span> Sunbiz approved the reference reinstatement application on 19 October 2026, but the fee wasn't paid until 16 December 2026, so it stayed pending for about two months. Approval alone doesn't reinstate the LLC; payment does.</p></div>
+      <div class="callout ok"><p><span class="label">Reference status:</span> the LLC was reinstated and is active again.</p></div>
+    </section>
+
+    <section class="block" id="phase-2">
+      <div class="phase-head"><div class="phase-num">2</div><div><h2>Phase 2: IRS EIN (Form SS-4 for non-US residents)</h2><span class="phase-time">Fax: usually about 4 business days · free</span></div></div>
+      <div class="links"><a href="https://www.irs.gov/instructions/iss4" target="_blank" rel="noopener">Official IRS instructions for Form SS-4</a></div>
+      <ol class="steps">
+        <li>Fill in IRS Form SS-4 (Application for Employer Identification Number).</li>
+        <li>If you don't have a US Social Security Number (SSN) or ITIN, you can't use the IRS online EIN application. You have two options:
+          <ul>
+            <li><strong>Fax the SS-4 to the IRS.</strong> If you have no US legal residence or principal office, the fax number for applicants outside the US is <strong>304-707-9471</strong>. Include your own fax number so the IRS can fax the EIN back. This usually takes about 4 business days.</li>
+            <li><strong>Call the IRS international line</strong> on <strong>+1 267-941-1099</strong> (not toll-free), 6am to 11pm US Eastern, Monday to Friday. Only international applicants can get an EIN by phone.</li>
+          </ul>
+        </li>
+        <li>On the SS-4, if you have no SSN or ITIN, the responsible party section can say "Foreign" instead of a US number.</li>
+        <li>Save the SS-4 with the EIN on it that the IRS faxes back. In the reference setup, it was faxed back by the IRS a week after the LLC was formed.</li>
+      </ol>
+      <h3>EIN confirmation letters</h3>
+      <ul>
+        <li>The IRS mails a <strong>CP 575</strong> letter confirming the EIN to the address on the SS-4. If that was your registered agent's address, check the agent's online portal for it.</li>
+        <li>If you can't find the CP 575, the responsible party can call the IRS international line and ask for a <strong>147C</strong> letter (EIN verification letter). It's free. Set up an online fax number first and ask for the 147C to be faxed to it, otherwise it gets posted and can take weeks.</li>
+        <li>Some banks and Stripe accept the faxed SS-4. Others want the CP 575 or 147C. Have both ready.</li>
+      </ul>
+      <div class="callout warn"><p><span class="label">Gotcha:</span> without an online fax number, the EIN confirmation can arrive by post weeks later. Set up the fax number in Phase 0.</p></div>
+    </section>
+
+    <section class="block" id="phase-3">
+      <div class="phase-head"><div class="phase-num">3</div><div><h2>Phase 3: Florida State Tax / Annual Report &amp; Compliance</h2><span class="phase-time">Every year · annual report due by 1 May</span></div></div>
+      <h3>Florida annual report</h3>
+      <ul>
+        <li>File the annual report on Sunbiz between <strong>1 January and 1 May</strong> every year. Fee: <strong>US$138.75</strong> on time, <strong>US$538.75</strong> after 1 May.</li>
+        <li>Missing it leads to administrative dissolution, which then costs a reinstatement (US$100 plus each missed year's annual report fee).</li>
+        <li>Put a yearly reminder in for the annual report (due by 1 May). Use it to keep the LLC's addresses and manager details up to date.</li>
+        <li>Save each annual report confirmation in your document folder.</li>
+      </ul>
+      <div class="links">
+        <a href="https://dos.fl.gov/sunbiz" target="_blank" rel="noopener">Sunbiz</a>
+        <a href="https://search.sunbiz.org/Inquiry/CorporationSearch/ByDocumentNumber" target="_blank" rel="noopener">Check LLC status</a>
+      </div>
+      <h3>Florida state tax</h3>
+      <p>Florida has no state personal income tax, so there's no separate "Florida tax number" for an individual or a single-member LLC. The US tax number for the LLC is the federal EIN. If you sell taxable goods or services in Florida you may also need a Florida sales tax registration, so check with a CPA.</p>
+      <h3>US federal and home-country tax (check with professionals)</h3>
+      <ul>
+        <li>A foreign-owned single-member LLC (a disregarded entity) generally has to file <strong>Form 5472 with a pro forma Form 1120</strong> every year, even with no income. The penalty for not filing is up to <strong>US$25,000 per year</strong>. Talk to a US CPA before putting revenue through the LLC.</li>
+        <li>Your home country's tax authority may still tax the LLC's income. For Australian owners, the structure can be complex (for example Australia's foreign hybrid and controlled foreign company rules), and specialist advice is recommended.</li>
+        <li>Keep the LLC's money and records separate from your other businesses.</li>
+      </ul>
+      <div class="callout danger"><p><span class="label">Penalty warning:</span> missing Form 5472 can cost up to US$25,000 per year, even in a year with no income.</p></div>
+    </section>
+
+    <section class="block" id="phase-4">
+      <div class="phase-head"><div class="phase-num">4</div><div><h2>Phase 4: Mercury US Business Bank Account</h2><span class="phase-time">Reference approval: about 8 hours after submitting</span></div></div>
+      <div class="links">
+        <a href="https://app.mercury.com/signup" target="_blank" rel="noopener">Mercury sign up</a>
+        <a href="https://mercury.com" target="_blank" rel="noopener">mercury.com (click Open Account)</a>
+        <a href="https://support.mercury.com/hc/en-us/articles/28770467511060-Eligibility-and-requirements-for-opening-a-Mercury-account" target="_blank" rel="noopener">Eligibility and requirements</a>
+      </div>
+      <p>Mercury accepts US companies founded by people living outside the US. You don't need to be a US citizen or resident. In the reference setup, the application was submitted on 17 December 2026 and approved about 8 hours later, with the welcome email arriving at 3:46am Sydney time on 18 December.</p>
+      <h3>Documents to have ready</h3>
+      <ul>
+        <li>Articles of Organization</li>
+        <li>SS-4 with the EIN, plus the CP 575 or 147C if you have it</li>
+        <li>Certificate of Status (or a Sunbiz record showing Active)</li>
+        <li>Passport</li>
+        <li>Proof of your home address (a recent utility bill or similar, within 90 days)</li>
+        <li>Your website or other evidence of the business</li>
+      </ul>
+      <h3>Filling in the application, step by step</h3>
+      <ol class="steps">
+        <li><strong>"Do you already have a US company?"</strong> Yes. Enter the LLC's legal name exactly as on Sunbiz, the Florida document number and the EIN.</li>
+        <li><strong>Owner residency:</strong> choose Non-Resident, because you're not a US citizen or green card holder.</li>
+        <li><strong>Industry:</strong> Education or Coaching if listed, otherwise the closest match. <strong>Company type:</strong> LLC (single member if asked). <strong>Number of employees:</strong> only people the LLC employs directly.</li>
+        <li><strong>Business description:</strong> one or two plain sentences about what you sell and to whom.</li>
+        <li><strong>Legal address</strong> (the address used to form the company): this must be a US address. The reference setup used the registered agent's address here. Mercury's form allows the registered agent's address for this field.</li>
+        <li><strong>Day-to-day (physical) address</strong>, where you actually work: this can be outside the US, including your home. It must <strong>not</strong> be a registered agent's address, a PO box or a virtual mailbox. Use the address you can prove with your utility bill or ID.</li>
+        <li><strong>Residential address of the owner:</strong> same as the day-to-day address if that's where you live. Mercury doesn't accept PO boxes, mail drops or virtual addresses here.</li>
+        <li><strong>Countries of operation:</strong> list every country you operate from or plan to operate from, honestly. Leaving one off can cause problems later if money starts moving to or from that country.</li>
+        <li><strong>US operations:</strong> the reference setup ticked Customers (US customers), Filing and/or paying taxes (the LLC has an EIN and US filing duties), and Tech-enabled service vendors (paying US software companies).</li>
+        <li><strong>Proof of address:</strong> upload a recent utility bill showing your name and residential address. The reference setup used an electricity bill from about 5 weeks earlier.</li>
+        <li><strong>"Connect an existing bank account to expedite review":</strong> this is optional and only speeds up the review. You can click "Skip this step".</li>
+        <li><strong>Security:</strong> set up two-factor authentication (required). If team members need access, invite them as users in Mercury later instead of sharing your login.</li>
+        <li>Verify your email when Mercury sends the verification email.</li>
+        <li>Wait for the approval email.</li>
+      </ol>
+      <h3>Approval tips, and what causes problems</h3>
+      <div class="callout ok"><p class="label">Do</p><ul>
+        <li>Make sure the LLC shows as Active on Sunbiz before applying.</li>
+        <li>Enter the legal name exactly as it appears on Sunbiz.</li>
+        <li>Use a real physical address you can prove for the day-to-day and residential fields.</li>
+        <li>Upload a clear, recent (within 90 days) proof of address showing your name and residential address.</li>
+        <li>List every country of operation honestly.</li>
+      </ul></div>
+      <div class="callout warn"><p class="label">Avoid</p><ul>
+        <li>A registered agent's address, PO box or virtual mailbox as the day-to-day or residential address.</li>
+        <li>A non-US address as the legal address.</li>
+        <li>Leaving a country of operation off the list.</li>
+        <li>Sharing your login with team members instead of inviting them as users.</li>
+      </ul></div>
+      <h3>After approval</h3>
+      <ul>
+        <li>Fund the account by wire, ACH, cheque deposit or payment request. Wire instructions are on the funding page in the app.</li>
+        <li>Mercury also issues an IO card. Its limit depends on your deposits.</li>
+      </ul>
+    </section>
+
+    <section class="block" id="phase-5">
+      <div class="phase-head"><div class="phase-num">5</div><div><h2>Phase 5: US Stripe Account Setup</h2><span class="phase-time">Planned next in the reference setup</span></div></div>
+      <div class="links"><a href="https://support.stripe.com/questions/requirements-for-having-a-us-stripe-account" target="_blank" rel="noopener">Stripe's US account requirements</a></div>
+      <h3>What Stripe requires for a US account</h3>
+      <ul>
+        <li>The business must be registered in the US (for example a Florida LLC), even if you operate from another country.</li>
+        <li>The address of the physical location where most of your business activity happens (no PO boxes).</li>
+        <li>Stripe verifies the legal entity name, entity type, EIN and business address, and may ask for documents.</li>
+      </ul>
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Create a new Stripe account for the LLC with the LLC's details. Keep it separate from any existing Stripe account in another country.</li>
+        <li>Enter the LLC name, EIN, business address and website.</li>
+        <li>Connect the Mercury account for payouts.</li>
+        <li>Verify your identity with your passport.</li>
+        <li>Choose the business category (MCC) that best matches what you sell. This matters for finance options (see Phase 6).</li>
+        <li>Once approved, turn on the finance payment methods available to you (Klarna, Affirm) in Settings, Payment methods.</li>
+      </ol>
+      <h3>What Stripe said in writing (October 2026), about a US$8,000 online coaching certification</h3>
+      <ul>
+        <li>The education categories <strong>MCC 8299, 8249 and 8241</strong> are eligible for Klarna but restricted for Affirm.</li>
+        <li>A restriction doesn't always mean ineligible. Stripe said an appeal may be possible, reviewed by a dedicated team based on the account's processing activity.</li>
+        <li>For US customers, Klarna financing ranges from <strong>US$45 to US$10,000</strong>, with terms up to <strong>36 months</strong>. Stripe pays the merchant the full amount (minus fees) upfront.</li>
+      </ul>
+      <div class="callout warn"><p><span class="label">Gotcha:</span> coaching and education categories can be restricted for Affirm on Stripe. Plan for Klarna first, and be ready to appeal or apply to Affirm directly.</p></div>
+      <p class="small">Status: no US Stripe account has been opened or approved in the reference setup yet.</p>
+    </section>
+
+    <section class="block" id="phase-6">
+      <div class="phase-head"><div class="phase-num">6</div><div><h2>Phase 6: US Client Finance / BNPL Options &amp; How to Approach Them</h2><span class="phase-time">Researched only in the reference setup</span></div></div>
+      <p>These are the finance companies looked into for the reference setup. None shows as approved yet. See the <a href="#finance-comparison">finance comparison</a> below for a side-by-side view.</p>
+
+      <h3>A) Affirm</h3>
+      <div class="links"><a href="https://businesshub.affirm.com/hc/en-us/articles/5995432933652-Getting-started-with-Affirm-Frequently-asked-questions-before-starting" target="_blank" rel="noopener">Affirm merchant FAQ</a></div>
+      <ul>
+        <li><strong>Who can apply:</strong> businesses based outside the US, Canada and UK can work with Affirm if most customers have a billing address in the US, Canada or UK, the business has a US, Canadian or UK entity, and it has a US, Canadian or UK bank account. So a foreign owner with a US LLC and a US bank account can qualify. Affirm's official pages don't ask for US citizenship or US tax residency of the owner.</li>
+        <li>The website must be fully live, on a supported e-commerce platform.</li>
+        <li><strong>Customers:</strong> only shoppers in the US, Canada or UK. For US shoppers, Affirm asks for a US home address, an SSN and a US phone number.</li>
+        <li><strong>Fees:</strong> Affirm told the team (November 2025) the merchant fee is 5.99%, 7.99% or 9.99% plus US$0.30 per transaction, with no monthly fee. Affirm pays the merchant upfront by ACH, usually within 1 to 4 business days. Through Stripe, Affirm costs 6% + 30c.</li>
+        <li><strong>Customer terms:</strong> pay in 4, or monthly plans. Terms for new merchants go up to 24 months.</li>
+        <li><strong>How to get it:</strong> apply directly to Affirm as a merchant, or turn on Affirm in the US Stripe account.</li>
+        <li><strong>Status:</strong> inquiry and research only. Not approved.</li>
+      </ul>
+      <div class="callout warn"><p><span class="label">Catches:</span> Affirm needs a working online checkout. Education and coaching programs are reviewed case by case. Stripe restricts Affirm for the education categories, and Stripe's Affirm rules exclude consulting and professional services, so a coaching business may be declined or need an appeal.</p></div>
+
+      <h3>B) Klarna</h3>
+      <div class="links"><a href="https://docs.stripe.com/payments/klarna" target="_blank" rel="noopener">Klarna on Stripe</a></div>
+      <ul>
+        <li>Available through a US Stripe account for US customers: US$45 to US$10,000, pay in 4 or 3 to 24 months (financing up to 36 months). The education categories are eligible for Klarna.</li>
+        <li>Klarna also works through Whop, but on Whop it's capped at about A$1,500 for Australian customers.</li>
+        <li><strong>Status:</strong> researched only. Not set up.</li>
+      </ul>
+
+      <h3>C) Clarity Pay (ClarityPay)</h3>
+      <div class="links">
+        <a href="https://whop.com" target="_blank" rel="noopener">Whop</a>
+        <a href="https://docs.whop.com/payments-and-billing/financing/apply" target="_blank" rel="noopener">Apply for Whop financing</a>
+      </div>
+      <ul>
+        <li>Mostly accessed through Whop, not by applying to Clarity Pay directly. Apply from the Whop dashboard: Payouts, then Financing and other payment methods, or while creating a checkout link.</li>
+        <li><strong>Customers:</strong> US and Puerto Rico residents only. Not available to Canadian customers.</li>
+        <li><strong>Customer terms:</strong> US$500 to US$30,000, up to 36 months at 10 to 30%, or 0% for up to 18 months. The merchant isn't liable if the customer doesn't pay.</li>
+        <li><strong>Merchant cost through Whop:</strong> about 20% on no-interest plans and 25% on the "Gold" plan.</li>
+        <li><strong>Whop financing requirements:</strong> Whop Payments fully set up and verified, store page completed, dispute rate under 2% over 90 days, and at least US$30,000 processed from 10 or more customers in the last 90 days. New Whop businesses must provide 90 days of processing statements from their previous payment processor.</li>
+        <li><strong>Status:</strong> researched only. Not approved.</li>
+      </ul>
+
+      <h3>D) Splitit</h3>
+      <ul>
+        <li>Accessed through Whop.</li>
+        <li><strong>Customers:</strong> works for customers in Australia, the US, UK, Canada and the EU. It's the option that covers Australian and Canadian customers at higher prices.</li>
+        <li><strong>Customer terms:</strong> 0% interest over 6 months (12 with approval), up to US$20,000, charged to the customer's own credit card, with no credit check.</li>
+        <li><strong>Merchant cost:</strong> Whop takes 15%, and holds 15% of each Splitit transaction for 180 days.</li>
+        <li><strong>Status:</strong> researched only. Not set up as a merchant.</li>
+      </ul>
+
+      <h3>E) Others mentioned along the way</h3>
+      <ul>
+        <li><strong>Afterpay:</strong> an accountant suggested looking at Afterpay or similar instead of a US entity. It was decided it wouldn't work for these prices.</li>
+        <li><strong>Commas (formerly Fanbasis):</strong> mastermind members warned against using it for Clarity Pay because of dispute losses.</li>
+        <li><strong>Lumino:</strong> another processor that reportedly rejected a business for being UAE-based and required a US-registered LLC.</li>
+        <li>Avoid grey-area workarounds like using someone else's processing account.</li>
+      </ul>
+
+      <h3>Suggested order for the finance options</h3>
+      <ol class="steps">
+        <li>Have the LLC active, the EIN letter, Mercury funded, and a live website with clear refund terms.</li>
+        <li>Open the US Stripe account and turn on Klarna. Ask Stripe about Affirm, and appeal if it's restricted.</li>
+        <li>Set up Whop, build processing history (US$30,000+ from 10+ customers over 90 days, disputes under 2%), then apply for Whop financing (Clarity Pay for US customers, Splitit for international customers).</li>
+        <li>Apply to Affirm directly if Stripe won't enable it.</li>
+      </ol>
+    </section>
+
+    <section class="block" id="finance-comparison">
+      <h2>Finance comparison</h2>
+      <p class="lead">Affirm, Klarna, Clarity Pay (via Whop) and Splitit (via Whop). Filter by channel or customer market, or sort the list.</p>
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="Filter finance options">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="stripe" aria-pressed="false">Stripe route</button>
+          <button type="button" data-filter="whop" aria-pressed="false">Via Whop</button>
+          <button type="button" data-filter="intl" aria-pressed="false">Covers non-US customers</button>
+        </div>
+        <label for="finSort">Sort by</label>
+        <select id="finSort">
+          <option value="default">Suggested order</option>
+          <option value="name">Provider name</option>
+          <option value="max">Maximum customer amount (high to low)</option>
+          <option value="fee">Merchant fee (low to high)</option>
+        </select>
+      </div>
+      <div class="table-scroll fin-table">
+        <table id="finTable">
+          <thead><tr><th>Provider</th><th>Requirements</th><th>Coaching / high-ticket suitability</th><th>Payout &amp; merchant cost</th><th>How to approach</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="fin-cards" id="finCards"></div>
+      <p class="small" id="finEmpty" hidden>No options match this filter.</p>
+      <p class="small">Figures are as reported in the source research (2025–2026). Confirm current fees and eligibility with each provider before applying.</p>
+    </section>
+
+    <section class="block" id="document-checklist">
+      <h2>Document checklist</h2>
+      <p class="lead">Keep all of these in one folder. Your ticks are saved in this browser.</p>
+      <div class="progress-row">
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="progBar" aria-label="Checklist progress"><span id="progFill"></span></div>
+        <span class="count" id="progCount" aria-live="polite">0 / 12 completed</span>
+        <span class="reset-wrap"><button type="button" class="btn btn-outline" id="resetChecklist">Reset</button></span>
+      </div>
+      <ul class="checklist" id="checklist"></ul>
+    </section>
+
+    <section class="block" id="grok-bot-prompt">
+      <h2>Grok Bot prompt</h2>
+      <p class="lead">Copy this prompt and paste it into your Grok Bot. It covers every phase and contains no personal details.</p>
+      <div class="hero-actions" style="margin-bottom:.6rem">
+        <button type="button" class="btn btn-outline" id="copyPrompt" data-copy style="padding:.7rem 1.1rem">Copy Prompt for Your Grok Bot</button>
+        <button type="button" class="btn btn-outline" onclick="window.print()">Print / Save PDF</button>
+      </div>
+      <details open>
+        <summary>View the full prompt</summary>
+        <div class="prompt-box"><pre class="prompt" id="promptText"></pre></div>
+      </details>
+    </section>
+
+  </main>
+</div>
+
+<footer class="site"><div class="wrap">US LLC, Banking &amp; Finance Setup Playbook · A process guide, not tax or legal advice. Check current fees, forms and rules on the official sites linked above.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+var PROMPT = [
+"GUIDE FOR MY GROK BOT: SETTING UP A US (FLORIDA) LLC, EIN, MERCURY BANK ACCOUNT, US STRIPE AND US FINANCE OPTIONS",
+"",
+"Hi Grok Bot. Please help me set up a US business structure so I can take payments from US customers and offer US buy-now-pay-later (BNPL) finance options such as Affirm, Klarna and Clarity Pay. Follow the phases below in order. Before each phase, give me a checklist of what I need to have ready. Fill in forms with my own details only, show me every payment total before anything is paid, and never submit a payment or application without my OK.",
+"",
+"Important: this is a process guide, not tax or legal advice. Check the current fees, forms and rules on the official sites linked below, because they change.",
+"",
+"OVERVIEW: THE ORDER",
+"1. Florida LLC (formed on Sunbiz, Florida's business register), with a Florida registered agent.",
+"2. US federal EIN (Employer Identification Number) from the IRS for the LLC.",
+"3. Keep the LLC \"Active\" on Sunbiz (file the annual report every year).",
+"4. US business bank account with Mercury, in the LLC's name.",
+"5. US Stripe account under the LLC, paid out to the Mercury account.",
+"6. Apply for US finance options: Affirm and Klarna (through Stripe or directly), and Clarity Pay and Splitit (through Whop).",
+"",
+"Why this matters for Stripe: Stripe's US account rules say a registered business must be registered in the US, even if the owner operates from another country. Stripe verifies the legal entity name and type (for example LLC), the EIN, and the business address. Payouts from a US Stripe account go to a US bank account. So in practice you need the US LLC, its EIN and a US bank account before a US Stripe account works, and you need the US Stripe account (or Whop) to offer US finance options to US customers. The goal is to offer US customers Klarna and Affirm; an Australian Stripe account can only offer Klarna to Australian customers.",
+"",
+"PHASE 0: DECISIONS AND PREREQUISITES",
+"Decide first: a Florida LLC with a Florida registered agent; whether it will be a foreign-owned single-member LLC (extra US filing duties); which finance options you want (this decides whether you also need a Whop processing history); and line up a US CPA and your accountant at home.",
+"Have these ready:",
+"- A passport (photo ID for the bank, Stripe and finance providers).",
+"- A business email address you check often.",
+"- A live website showing what you sell, your prices, and your refund and delivery terms. Affirm requires a fully live website before it will consider a partnership.",
+"- A short business description, for example: \"[Company name] provides online coaching programs, training and courses.\"",
+"- Proof of your home address: a recent utility bill, bank statement or lease (within the last 90 days) showing your name and residential address.",
+"- An online fax number (for example iFax or eFax, about US$10-20 for a month). It's useful for the EIN letter.",
+"- A US CPA, and your accountant at home, for the tax side.",
+"Tax note: Florida has no state personal income tax, so there's no separate \"Florida tax number\" for an individual or a single-member LLC. The US tax number for the LLC is the federal EIN. If you sell taxable goods or services in Florida you may also need a Florida sales tax registration, so check with a CPA.",
+"",
+"PHASE 1: FLORIDA LLC FORMATION / REINSTATEMENT AND REGISTERED AGENT",
+"Official sites:",
+"- Sunbiz (Florida Division of Corporations): https://dos.fl.gov/sunbiz",
+"- LLC fees: https://dos.fl.gov/sunbiz/forms/fees/llc-fees",
+"Steps:",
+"1. Choose the LLC name. It must be available on Sunbiz and end in \"LLC\" or \"Limited Liability Company\".",
+"2. Appoint a Florida registered agent with a Florida street address (for example Northwest Registered Agent LLC: https://www.northwestregisteredagent.com). The agent's Florida address can also be the LLC's mailing address, and the agent receives official mail for you.",
+"3. File the Articles of Organization online on Sunbiz. The fee is US$125 (US$100 filing fee plus US$25 registered agent fee).",
+"4. Download and save the filed Articles of Organization. Banks and Stripe ask for them.",
+"5. Keep a record of the Florida document number Sunbiz gives the LLC.",
+"Keep the LLC active:",
+"- Florida requires an annual report between 1 January and 1 May every year. The fee is US$138.75. If it's filed after 1 May it costs US$538.75.",
+"- If the annual report isn't filed, Florida dissolves the LLC. One LLC formed in November 2021 never filed an annual report and was administratively dissolved in September 2022. Banks, Stripe, Mercury and finance providers all want to see the LLC as Active.",
+"- To fix a dissolved LLC you file a reinstatement on Sunbiz: US$100 reinstatement fee plus the annual report fee for each missed year. That example reinstatement cost US$798.75 in total.",
+"- Watch out: in that example Sunbiz approved the reinstatement application on 19 October 2026, but the fee wasn't paid until 16 December 2026, so it stayed pending for about two months. The reinstatement only goes through once the fee is paid. Pay by card and it posts overnight.",
+"- After reinstatement, Sunbiz emails a Certificate of Status, which is official proof that the LLC is active and in good standing. Keep it. Banks, Stripe and finance providers may ask for it.",
+"- Check the LLC's status any time on Sunbiz: https://search.sunbiz.org/Inquiry/CorporationSearch/ByDocumentNumber",
+"",
+"PHASE 2: IRS EIN (FORM SS-4 FOR NON-US RESIDENTS)",
+"Official IRS guidance: https://www.irs.gov/instructions/iss4",
+"Steps:",
+"1. Fill in IRS Form SS-4 (Application for Employer Identification Number).",
+"2. If you don't have a US Social Security Number (SSN) or ITIN, you can't use the IRS online EIN application. You have two options:",
+"   a. Fax the SS-4 to the IRS. If you have no US legal residence or principal office, the fax number for applicants outside the US is 304-707-9471. Include your own fax number so the IRS can fax the EIN back. This usually takes about 4 business days.",
+"   b. Call the IRS international line on +1 267-941-1099 (not toll-free), 6am to 11pm US Eastern, Monday to Friday. Only international applicants can get an EIN by phone.",
+"3. On the SS-4, if you have no SSN or ITIN, the responsible party section can say \"Foreign\" instead of a US number.",
+"4. Save the SS-4 with the EIN on it that the IRS faxes back (in one example it was faxed back a week after the LLC was formed).",
+"EIN confirmation letters:",
+"- The IRS mails a CP 575 letter confirming the EIN to the address on the SS-4. If that was your registered agent's address, check the agent's online portal for it.",
+"- If you can't find the CP 575, the responsible party can call the IRS international line and ask for a 147C letter (EIN verification letter). It's free. Set up an online fax number first and ask for the 147C to be faxed to it, otherwise it gets posted and can take weeks.",
+"- Some banks and Stripe accept the faxed SS-4. Others want the CP 575 or 147C. Have both ready.",
+"",
+"PHASE 3: FLORIDA STATE TAX / ANNUAL REPORT AND COMPLIANCE",
+"- File the annual report on Sunbiz between 1 January and 1 May every year (US$138.75; US$538.75 after 1 May).",
+"- Put a yearly reminder in for the annual report (due by 1 May). Use it to keep the LLC's addresses and manager details up to date. Save each annual report confirmation.",
+"- Florida has no state personal income tax; the US tax number for the LLC is the federal EIN. Check with a CPA whether you need a Florida sales tax registration.",
+"- A foreign-owned single-member LLC (a disregarded entity) generally has to file Form 5472 with a pro forma Form 1120 every year, even with no income. The penalty for not filing is up to US$25,000 per year. Talk to a US CPA before putting revenue through the LLC.",
+"- Your home country's tax authority may still tax the LLC's income. For Australian owners the structure can be complex (for example Australia's foreign hybrid and controlled foreign company rules), so get specialist advice.",
+"- Keep the LLC's money and records separate from your other businesses.",
+"",
+"PHASE 4: MERCURY US BUSINESS BANK ACCOUNT",
+"Links:",
+"- Sign up: https://app.mercury.com/signup (or go to https://mercury.com and click Open Account)",
+"- Eligibility and requirements: https://support.mercury.com/hc/en-us/articles/28770467511060-Eligibility-and-requirements-for-opening-a-Mercury-account",
+"Mercury accepts US companies founded by people living outside the US. You don't need to be a US citizen or resident. In one example the application was submitted on 17 December 2026 and approved about 8 hours later.",
+"Documents to have ready:",
+"- Articles of Organization",
+"- SS-4 with the EIN, plus the CP 575 or 147C if you have it",
+"- Certificate of Status (or a Sunbiz record showing Active)",
+"- Passport",
+"- Proof of your home address (a recent utility bill or similar, within 90 days)",
+"- Your website or other evidence of the business",
+"Filling in the application, step by step:",
+"1. \"Do you already have a US company?\" Yes. Enter the LLC's legal name exactly as on Sunbiz, the Florida document number and the EIN.",
+"2. Owner residency: choose Non-Resident, because you're not a US citizen or green card holder.",
+"3. Industry: Education or Coaching if listed, otherwise the closest match. Company type: LLC (single member if asked). Number of employees: only people the LLC employs directly.",
+"4. Business description: one or two plain sentences about what you sell and to whom.",
+"5. Legal address (the address used to form the company): this must be a US address. The registered agent's address can be used here; Mercury's form allows it for this field.",
+"6. Day-to-day (physical) address, where you actually work: this can be outside the US, including your home. It must NOT be a registered agent's address, a PO box or a virtual mailbox. Use the address you can prove with your utility bill or ID.",
+"7. Residential address of the owner: same as the day-to-day address if that's where you live. Mercury doesn't accept PO boxes, mail drops or virtual addresses here.",
+"8. Countries of operation: list every country you operate from or plan to operate from, honestly. Leaving one off can cause problems later if money starts moving to or from that country.",
+"9. US operations: tick what applies, for example Customers (US customers), Filing and/or paying taxes (the LLC has an EIN and US filing duties), and Tech-enabled service vendors (paying US software companies).",
+"10. Proof of address: upload a recent utility bill showing your name and residential address (in one example, an electricity bill from about 5 weeks earlier).",
+"11. \"Connect an existing bank account to expedite review\": this is optional and only speeds up the review. You can click \"Skip this step\".",
+"12. Security: set up two-factor authentication (required). If team members need access, invite them as users in Mercury later instead of sharing your login.",
+"13. Verify your email when Mercury sends the verification email.",
+"14. Wait for the approval email.",
+"After approval:",
+"- Fund the account by wire, ACH, cheque deposit or payment request. Wire instructions are on the funding page in the app.",
+"- Mercury also issues an IO card. Its limit depends on your deposits.",
+"",
+"PHASE 5: US STRIPE ACCOUNT SETUP",
+"Stripe's US account requirements: https://support.stripe.com/questions/requirements-for-having-a-us-stripe-account",
+"What Stripe requires for a US account:",
+"- The business must be registered in the US (for example a Florida LLC), even if you operate from another country.",
+"- The address of the physical location where most of your business activity happens (no PO boxes).",
+"- Stripe verifies the legal entity name, entity type, EIN, and business address, and may ask for documents.",
+"Steps:",
+"1. Create a new Stripe account for the LLC with the LLC's details. Keep it separate from any existing Stripe account in another country.",
+"2. Enter the LLC name, EIN, business address and website.",
+"3. Connect the Mercury account for payouts.",
+"4. Verify your identity with your passport.",
+"5. Choose the business category (MCC) that best matches what you sell. This matters for finance options (see Phase 6).",
+"6. Once approved, turn on the finance payment methods available to you (Klarna, Affirm) in Settings, Payment methods.",
+"What Stripe said in writing (October 2026), about a US$8,000 online coaching certification:",
+"- The education categories MCC 8299, 8249 and 8241 are eligible for Klarna but restricted for Affirm.",
+"- A restriction doesn't always mean ineligible. Stripe said an appeal may be possible, reviewed by a dedicated team based on the account's processing activity.",
+"- For US customers, Klarna financing ranges from US$45 to US$10,000, with terms up to 36 months. Stripe pays the merchant the full amount (minus fees) upfront.",
+"",
+"PHASE 6: US CLIENT FINANCE / BNPL OPTIONS AND HOW TO APPROACH THEM",
+"A) Affirm",
+"- Merchant info: https://businesshub.affirm.com/hc/en-us/articles/5995432933652-Getting-started-with-Affirm-Frequently-asked-questions-before-starting",
+"- Who can apply: businesses based outside the US, Canada and UK can work with Affirm if most customers have a billing address in the US, Canada or UK, the business has a US, Canadian or UK entity, and it has a US, Canadian or UK bank account. So a foreign owner with a US LLC and a US bank account can qualify. Affirm's official pages don't ask for US citizenship or US tax residency of the owner.",
+"- The website must be fully live, on a supported e-commerce platform.",
+"- Customers: only shoppers in the US, Canada or UK. For US shoppers, Affirm asks for a US home address, an SSN and a US phone number.",
+"- Fees: the merchant fee quoted was 5.99%, 7.99% or 9.99% plus US$0.30 per transaction, with no monthly fee. Affirm pays the merchant upfront by ACH, usually within 1 to 4 business days. Through Stripe, Affirm costs 6% + 30c.",
+"- Customer terms: pay in 4, or monthly plans. Terms for new merchants go up to 24 months.",
+"- Catches: Affirm needs a working online checkout. Education and coaching programs are reviewed case by case. Stripe restricts Affirm for the education categories, and Stripe's Affirm rules exclude consulting and professional services, so a coaching business may be declined or need an appeal.",
+"- How to get it: apply directly to Affirm as a merchant, or turn on Affirm in the US Stripe account.",
+"B) Klarna",
+"- Klarna info on Stripe: https://docs.stripe.com/payments/klarna",
+"- Available through a US Stripe account for US customers: US$45 to US$10,000, pay in 4 or 3 to 24 months (financing up to 36 months). The education categories are eligible for Klarna.",
+"- Klarna also works through Whop, but on Whop it's capped at about A$1,500 for Australian customers.",
+"C) Clarity Pay (ClarityPay)",
+"- Mostly accessed through Whop (https://whop.com), not by applying to Clarity Pay directly. Apply from the Whop dashboard: Payouts, then Financing and other payment methods, or while creating a checkout link (https://docs.whop.com/payments-and-billing/financing/apply).",
+"- Customers: US and Puerto Rico residents only. Not available to Canadian customers.",
+"- Customer terms: US$500 to US$30,000, up to 36 months at 10 to 30%, or 0% for up to 18 months. The merchant isn't liable if the customer doesn't pay.",
+"- Merchant cost through Whop: about 20% on no-interest plans and 25% on the \"Gold\" plan.",
+"- Whop financing requirements: Whop Payments fully set up and verified, store page completed, dispute rate under 2% over 90 days, and at least US$30,000 processed from 10 or more customers in the last 90 days. New Whop businesses must provide 90 days of processing statements from their previous payment processor.",
+"D) Splitit",
+"- Accessed through Whop.",
+"- Customers: works for customers in Australia, the US, UK, Canada and the EU. It's the option that covers Australian and Canadian customers at higher prices.",
+"- Customer terms: 0% interest over 6 months (12 with approval), up to US$20,000, charged to the customer's own credit card, with no credit check.",
+"- Merchant cost: Whop takes 15%, and holds 15% of each Splitit transaction for 180 days.",
+"E) Others",
+"- Afterpay: may not suit high-ticket coaching prices.",
+"- Commas (formerly Fanbasis): some business owners warned against using it for Clarity Pay because of dispute losses.",
+"- Lumino: another processor that reportedly rejected a business for being UAE-based and required a US-registered LLC.",
+"- Avoid grey-area workarounds like using someone else's processing account.",
+"Suggested order:",
+"1. Have the LLC active, the EIN letter, Mercury funded, and a live website with clear refund terms.",
+"2. Open the US Stripe account and turn on Klarna. Ask Stripe about Affirm, and appeal if it's restricted.",
+"3. Set up Whop, build processing history (US$30,000+ from 10+ customers over 90 days, disputes under 2%), then apply for Whop financing (Clarity Pay for US customers, Splitit for international customers).",
+"4. Apply to Affirm directly if Stripe won't enable it.",
+"",
+"DOCUMENT CHECKLIST (KEEP ALL OF THESE IN ONE FOLDER)",
+"- Articles of Organization (Sunbiz)",
+"- Florida document number",
+"- Registered agent details",
+"- SS-4 with EIN assigned",
+"- CP 575 or 147C EIN letter",
+"- Certificate of Status (Sunbiz)",
+"- Annual report confirmations",
+"- Passport",
+"- Proof of home address (recent utility bill, within 90 days)",
+"- Mercury approval and account details",
+"- Website link with refund and delivery terms",
+"- 90 days of processing statements (for Whop financing)"
+].join("\n");
+
+document.getElementById("promptText").textContent = PROMPT;
+
+/* Copy buttons */
+var toastEl = document.getElementById("toast"), toastTimer;
+function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200); }
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px";
+  document.body.appendChild(ta); ta.select();
+  var ok = false; try { ok = document.execCommand("copy"); } catch(e) {}
+  document.body.removeChild(ta); return ok;
+}
+function markCopied(btn, ok){
+  var original = btn.getAttribute("data-label") || btn.textContent;
+  btn.setAttribute("data-label", original);
+  btn.textContent = ok ? "Copied!" : "Copy failed - select the prompt below";
+  if (ok) btn.classList.add("copied");
+  toast(ok ? "Prompt copied to clipboard" : "Couldn't copy automatically. Open the prompt section and copy it manually.");
+  clearTimeout(btn._t);
+  btn._t = setTimeout(function(){ btn.textContent = original; btn.classList.remove("copied"); }, 2200);
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function(btn){
+  btn.addEventListener("click", function(){
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(PROMPT).then(function(){ markCopied(btn, true); }, function(){ markCopied(btn, fallbackCopy(PROMPT)); });
+    } else {
+      markCopied(btn, fallbackCopy(PROMPT));
+    }
+  });
+});
+
+/* Finance comparison */
+var FIN = [
+  { name:"Affirm", order:1, max:0, fee:5.99, channels:["stripe"], intl:true,
+    route:"Direct or via US Stripe",
+    req:"US, Canadian or UK entity and matching bank account; most customers billed in the US, Canada or UK; fully live website on a supported e-commerce platform and a working online checkout. Customers must be in the US, Canada or UK.",
+    suit:"Case by case for education and coaching. Stripe restricts Affirm for education MCCs 8299, 8249 and 8241, and Stripe's Affirm rules exclude consulting and professional services. Customer terms: pay in 4 or monthly, up to 24 months for new merchants.",
+    suitTag:"<span class=\"tag mid\">Case by case</span>",
+    payout:"Paid upfront by ACH, usually within 1 to 4 business days. Merchant fee 5.99%, 7.99% or 9.99% + US$0.30 per transaction, no monthly fee. Through Stripe: 6% + 30c.",
+    how:"Turn on Affirm in the US Stripe account, or apply directly to Affirm as a merchant if Stripe won't enable it. Appeal if restricted." },
+  { name:"Klarna", order:2, max:10000, fee:99, channels:["stripe","whop"], intl:false,
+    route:"Via US Stripe (also on Whop)",
+    req:"A US Stripe account under the US LLC. For US customers: US$45 to US$10,000.",
+    suit:"Good: the education categories are eligible for Klarna. Pay in 4 or 3 to 24 months, financing up to 36 months. On Whop, Klarna is capped at about A$1,500 for Australian customers.",
+    suitTag:"<span class=\"tag good\">Education eligible</span>",
+    payout:"Stripe pays the merchant the full amount (minus fees) upfront.",
+    how:"Once the US Stripe account is approved, turn on Klarna in Settings, Payment methods." },
+  { name:"Clarity Pay", order:3, max:30000, fee:20, channels:["whop"], intl:false,
+    route:"Via Whop",
+    req:"Whop Payments fully set up and verified, store page completed, dispute rate under 2% over 90 days, and at least US$30,000 processed from 10+ customers in the last 90 days. New Whop businesses need 90 days of statements from their previous processor. Customers: US and Puerto Rico only.",
+    suit:"Strong for high-ticket: US$500 to US$30,000, up to 36 months at 10 to 30%, or 0% for up to 18 months. The merchant isn't liable if the customer doesn't pay.",
+    suitTag:"<span class=\"tag good\">High-ticket</span>",
+    payout:"Merchant cost through Whop: about 20% on no-interest plans and 25% on the \"Gold\" plan.",
+    how:"Apply from the Whop dashboard: Payouts, then Financing and other payment methods, or while creating a checkout link. Build the processing history first." },
+  { name:"Splitit", order:4, max:20000, fee:15, channels:["whop"], intl:true,
+    route:"Via Whop",
+    req:"Whop financing requirements (same as Clarity Pay). Works for customers in Australia, the US, UK, Canada and the EU.",
+    suit:"Good for international high-ticket customers: 0% interest over 6 months (12 with approval), up to US$20,000, charged to the customer's own credit card, no credit check. Covers Australian and Canadian customers at higher prices.",
+    suitTag:"<span class=\"tag good\">International</span>",
+    payout:"Whop takes 15%, and holds 15% of each Splitit transaction for 180 days.",
+    how:"Apply for Whop financing once the processing history is built; use Splitit for international customers." }
+];
+var filter = "all", sortKey = "default";
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+function renderFin(){
+  var list = FIN.filter(function(f){
+    if (filter === "all") return true;
+    if (filter === "intl") return f.intl;
+    return f.channels.indexOf(filter) !== -1;
+  });
+  list.sort(function(a,b){
+    if (sortKey === "name") return a.name.localeCompare(b.name);
+    if (sortKey === "max") return b.max - a.max;
+    if (sortKey === "fee") return a.fee - b.fee;
+    return a.order - b.order;
+  });
+  var tb = document.querySelector("#finTable tbody"), cards = document.getElementById("finCards");
+  tb.innerHTML = list.map(function(f){
+    return "<tr><td class=\"provider\">" + esc(f.name) + "<br><span class=\"tag\">" + esc(f.route) + "</span></td><td>" + esc(f.req) + "</td><td>" + f.suitTag + "<br>" + esc(f.suit) + "</td><td>" + esc(f.payout) + "</td><td>" + esc(f.how) + "</td></tr>";
+  }).join("");
+  cards.innerHTML = list.map(function(f){
+    return "<article class=\"fin-card\"><h3>" + esc(f.name) + "</h3><span class=\"tag\">" + esc(f.route) + "</span> " + f.suitTag +
+      "<dl><dt>Requirements</dt><dd>" + esc(f.req) + "</dd><dt>Coaching / high-ticket suitability</dt><dd>" + esc(f.suit) + "</dd><dt>Payout &amp; merchant cost</dt><dd>" + esc(f.payout) + "</dd><dt>How to approach</dt><dd>" + esc(f.how) + "</dd></dl></article>";
+  }).join("");
+  document.getElementById("finEmpty").hidden = list.length > 0;
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"), function(b){
+  b.addEventListener("click", function(){
+    filter = b.getAttribute("data-filter");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"), function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    renderFin();
+  });
+});
+document.getElementById("finSort").addEventListener("change", function(e){ sortKey = e.target.value; renderFin(); });
+renderFin();
+
+/* Checklist */
+var ITEMS = [
+  "Articles of Organization (Sunbiz)",
+  "Florida document number",
+  "Registered agent details",
+  "SS-4 with EIN assigned",
+  "CP 575 or 147C EIN letter",
+  "Certificate of Status (Sunbiz)",
+  "Annual report confirmations",
+  "Passport",
+  "Proof of home address (recent utility bill, within 90 days)",
+  "Mercury approval and account details",
+  "Website link with refund and delivery terms",
+  "90 days of processing statements (for Whop financing)"
+];
+var KEY = "us-setup-playbook-checklist-v1";
+function load(){ try { var v = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+function save(state){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+var state = load();
+var cl = document.getElementById("checklist");
+cl.innerHTML = ITEMS.map(function(t, i){
+  return "<li><label><input type=\"checkbox\" data-i=\"" + i + "\"" + (state[i] ? " checked" : "") + "><span>" + esc(t) + "</span></label></li>";
+}).join("");
+function updateProgress(){
+  var n = 0; for (var i = 0; i < ITEMS.length; i++) if (state[i]) n++;
+  document.getElementById("progFill").style.width = (n / ITEMS.length * 100) + "%";
+  document.getElementById("progCount").textContent = n + " / " + ITEMS.length + " completed";
+  document.getElementById("progBar").setAttribute("aria-valuenow", n);
+}
+cl.addEventListener("change", function(e){
+  var cb = e.target; if (!cb.matches("input[type=checkbox]")) return;
+  state[+cb.getAttribute("data-i")] = cb.checked; save(state); updateProgress();
+});
+document.getElementById("resetChecklist").addEventListener("click", function(){
+  state = []; save(state);
+  Array.prototype.forEach.call(cl.querySelectorAll("input"), function(cb){ cb.checked = false; });
+  updateProgress(); toast("Checklist reset");
+});
+updateProgress();
+
+/* TOC active state */
+var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+var targets = links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+function setActive(){
+  var y = window.scrollY + 110, idx = 0;
+  targets.forEach(function(t, i){ if (t && t.getBoundingClientRect().top + window.scrollY <= y) idx = i; });
+  if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) idx = targets.length - 1;
+  links.forEach(function(a, i){
+    var on = i === idx; a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+  });
+  var act = links[idx];
+  if (act && window.innerWidth <= 900 && act.parentNode.parentNode.scrollWidth > act.parentNode.parentNode.clientWidth) {
+    var ol = act.parentNode.parentNode, left = act.offsetLeft - ol.offsetLeft;
+    if (left < ol.scrollLeft || left + act.offsetWidth > ol.scrollLeft + ol.clientWidth) ol.scrollLeft = left - 16;
+  }
+}
+window.addEventListener("scroll", setActive, { passive:true });
+window.addEventListener("resize", setActive);
+setActive();
+})();
+</script>
+</body>
+</html>
